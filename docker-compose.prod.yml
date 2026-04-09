@@ -1,0 +1,15 @@
+services:
+  coturn:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms: ["linux/amd64"]
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - --listening-port=3478
+      - --external-ip=${COTURN_PUBLIC_IP}
+      - --realm=${COTURN_REALM:-therecommerce.local}
+      - --use-auth-secret
+      - --static-auth-secret=${COTURN_SHARED_SECRET}
+      - --cli-password=${COTURN_CLI_PASSWORD:-coturn-cli-pass}

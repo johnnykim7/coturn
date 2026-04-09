@@ -1,6 +1,7 @@
 /Makefile
 /bin/
 *build*/
+.env
 include
 lib
 sqlite
